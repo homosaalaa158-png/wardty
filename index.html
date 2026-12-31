@@ -1,14 +1,31 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>وردتي</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1c0309">
-<style>*{box-sizing:border-box;margin:0}html,body{height:100%}body{background:#1c0309;color:#fff;font:16px/1.5 system-ui;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-header{text-align:center;padding:8px;background:#35101a}#list{flex:1;overflow-y:auto;padding:10px}
-.m{background:#35101a;border-radius:18px;padding:8px 12px;margin:6px 0;width:fit-content;max-width:82%;overflow-wrap:anywhere;white-space:pre-wrap}.me{background:#a50f2d;margin-inline-start:auto}small{display:block;opacity:.6;font-size:11px}
+<style>*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:#1c0309;color:#fff;font:16px/1.45 system-ui;display:flex;flex-direction:column;height:100dvh;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#35101a}#ava{width:40px;height:40px;border-radius:50%}header b{display:block}#who{font-size:12px;opacity:.7}
+#list{flex:1;overflow-y:auto;overflow-x:hidden;padding:10px;display:flex;flex-direction:column;background:radial-gradient(#ffffff0a 1px,transparent 1.5px) 0 0/22px 22px}
+.day{align-self:center;background:#35101acc;font-size:12px;border-radius:8px;padding:3px 10px;margin:8px 0}
+.m{position:relative;background:#35101a;border-radius:12px;border-start-start-radius:2px;padding:6px 9px 4px;margin:2px 0;align-self:flex-start;max-width:82%;flex:none;overflow-wrap:anywhere;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;transition:transform .15s}
+.m.me{background:#8f0d28;align-self:flex-end;border-start-start-radius:12px;border-start-end-radius:2px}.m.flash{filter:brightness(1.7)}.txt{white-space:pre-wrap}
+.q{display:block;background:#0004;border-inline-start:4px solid #ffb3c1;border-radius:6px;padding:4px 8px;margin-bottom:4px;font-size:13px}.q b{display:block;color:#ffb3c1}.q span{display:block;opacity:.75;max-height:2.9em;overflow:hidden}
+.meta{display:flex;justify-content:flex-end;gap:4px;font-size:11px;opacity:.65;direction:ltr}.tick.read{color:#53d3ff}
 input,button{font:inherit;color:#fff;background:#35101a;border:1px solid #ffb3c1;border-radius:22px;padding:10px 14px}
-#bar{display:flex;gap:6px;padding:8px}#bar input{flex:1;min-width:0}#login{position:fixed;inset:0;background:#1c0309;display:grid;place-content:center;gap:10px;padding:24px;text-align:center}[hidden]{display:none!important}</style></head><body>
-<header><b id="days"></b><div id="who"></div></header>
+#more{align-self:center;flex:none}
+#reply{display:flex;align-items:center;gap:8px;margin:0 8px}#reply .q{flex:1;min-width:0;margin:0}#reply button{border:0;background:none}
+#bar{display:flex;gap:6px;padding:8px}#bar input{flex:1;min-width:0;border-color:transparent}#send{width:46px;height:46px;border-radius:50%;padding:0;background:#c8102e;border:0;flex:none;display:grid;place-content:center}#send svg,#recsend svg{width:22px;height:22px;fill:#fff}#send .mic{display:none}#send.voice .mic{display:block}#send.voice .arrow{display:none}
+.ib{flex:none;width:44px;height:46px;border:0;background:none;padding:0;font-size:22px}#emojis{display:grid;grid-template-columns:repeat(8,1fr);max-height:190px;overflow-y:auto;padding:0 8px 8px}#emojis button{border:0;background:none;padding:4px;font-size:24px}
+#rec{display:flex;align-items:center;gap:8px;padding:8px}#rec span{flex:1;text-align:center}#recsend{width:46px;height:46px;border-radius:50%;padding:0;background:#c8102e;border:0;display:grid;place-content:center}
+.pic{display:block;max-width:100%;max-height:300px;border-radius:8px;min-width:120px}audio{display:block;width:230px;max-width:100%;margin:2px 0}#view{position:fixed;inset:0;background:#000e;display:grid;place-items:center}#view img{max-width:100vw;max-height:100dvh}
+#sheet{position:fixed;inset:0;background:#0008;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 12px calc(12px + env(safe-area-inset-bottom));gap:6px}#sheet button{border-color:#ffffff30;background:#35101af2;backdrop-filter:blur(20px)}
+#login{position:fixed;inset:0;background:#1c0309;display:grid;place-content:center;gap:10px;padding:24px;text-align:center}[hidden]{display:none!important}</style></head><body>
+<header><img id="ava" src="icon-192.png" alt=""><div><b id="days"></b><div id="who"></div></div></header>
 <div id="list"></div>
-<div id="bar"><input id="text" placeholder="اكتب رسالة" maxlength="2000" dir="auto"><button id="send">➤</button></div>
+<div id="reply" hidden><div class="q"><b id="rname"></b><span id="rtext"></span></div><button id="rx">✕</button></div>
+<div id="bar"><button class="ib" id="emo">😊</button><input id="text" placeholder="اكتب رسالة" maxlength="2000" dir="auto" autocomplete="off"><button class="ib" id="clip">📷</button><button id="send" class="voice"><svg class="arrow" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg><svg class="mic" viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 6-6.9z"/></svg></button></div>
+<div id="emojis" hidden></div><input id="file" type="file" accept="image/*" hidden>
+<div id="rec" hidden><button class="ib" id="recx">🗑️</button><span id="rectime"></span><button id="recsend"><svg class="arrow" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button></div>
+<div id="view" hidden><img alt=""></div>
+<div id="sheet" hidden><button data-a="reply">↩️ رد</button><button data-a="copy">📋 نسخ</button><button data-a="mine">🗑️ امسح عندي</button><button data-a="all">❌ امسح عند الكل</button><button data-a="">إلغاء</button></div>
 <div id="login"><h1>🌹 وردتي</h1><input id="mail" type="email" placeholder="الإيميل"><input id="pass" type="password" placeholder="الباسورد"><input id="phrase" type="password" placeholder="العبارة السرية (نفسها عندكم)"><button id="go">دخول</button><p id="err"></p></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -20,8 +37,8 @@ const firebaseConfig={apiKey:"AIzaSyB7CQBWcvU2zk7ITKNK_3YizQEFcCo-J98",authDomai
 const $=id=>document.getElementById(id);
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore();
-const B=new TextEncoder,b64=a=>btoa(String.fromCharCode(...a)),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-let KEY,me,limit=200,stop,other;
+const B=new TextEncoder,b64=a=>{let s="";for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode(...a.subarray(i,i+32768));return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let KEY,me,limit=60,stop,other;
 async function derive(p){const k=await crypto.subtle.importKey("raw",B.encode(p.normalize()),"PBKDF2",false,["deriveKey"]);
  return crypto.subtle.deriveKey({name:"PBKDF2",salt:B.encode(firebaseConfig.projectId),iterations:250000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
 async function enc(t){const iv=crypto.getRandomValues(new Uint8Array(12));return b64(iv)+":"+b64(new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},KEY,B.encode(t))))}
@@ -31,19 +48,80 @@ $("go").onclick=async()=>{const p=$("phrase").value;if(!p){$("err").textContent=
 auth.onAuthStateChanged(u=>{if(u&&localStorage.phrase)start(u)});
 async function start(u){me=u.uid;KEY=await derive(localStorage.phrase);$("login").hidden=true;listen();beat();
  db.collection("users").onSnapshot(s=>{other=s.docs.find(d=>d.id!=me)?.data();status()})}
+// الرد بيتخزن جوه النص المشفر، فقواعد Firebase زي ما هي
+function parse(s){if(s[0]=="\u0001")try{return JSON.parse(s.slice(1))}catch(e){}return{v:s}}
+let hidden=new Set(JSON.parse(localStorage.hiddenMsgs||"[]")),items=[],full=false,replyTo=null,picked=null;
+const label=m=>m.k=="img"?"📷 صورة":m.k=="aud"?"🎤 رسالة صوتية":m.text,players=new Map;
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const nameOf=f=>f==me?"أنت":"الطرف التاني";
 function listen(){stop&&stop();let n=0;
- stop=db.collection("messages").orderBy("t","desc").limit(limit).onSnapshot(async s=>{const run=++n,box=$("list"),low=box.scrollHeight-box.scrollTop-box.clientHeight<120;
-  const items=await Promise.all(s.docs.map(async d=>({ref:d.ref,...d.data(),text:await dec(d.data().text)})));if(run!=n)return;
-  box.replaceChildren(...items.reverse().map(m=>{const d=document.createElement("div");d.className="m"+(m.from==me?" me":"");d.dir="auto";d.textContent=m.text;
-   const time=document.createElement("small");time.textContent=new Date(m.t).toLocaleString("ar-EG");d.append(time);
-   if(m.from==me)d.ondblclick=()=>{if(confirm("تمسح الرسالة؟"))m.ref.delete()};return d}));
-  if(s.size==limit){const more=document.createElement("button");more.textContent="رسايل أقدم";more.onclick=()=>{limit+=200;listen()};box.prepend(more)}
-  if(low)box.scrollTop=box.scrollHeight},()=>{$("who").textContent="مش مسموح: راجع القواعد والـ UID"})}
-async function send(){const i=$("text"),v=i.value.trim();if(!v||!KEY)return;i.value="";
- try{await db.collection("messages").add({from:me,t:Date.now(),text:await enc(v)})}catch(e){i.value=v;alert("الرسالة ما اتبعتتش")}}
-$("send").onclick=send;$("text").onkeydown=e=>{if(e.key=="Enter")send()};
+ stop=db.collection("messages").orderBy("t","desc").limit(limit).onSnapshot(async s=>{const run=++n;
+  const got=await Promise.all(s.docs.map(async d=>{const x=d.data(),p=parse(await dec(x.text));return{id:d.id,ref:d.ref,from:x.from,t:x.t,text:p.v,r:p.r,k:p.k,d:p.d}}));if(run!=n)return;
+  items=got.reverse();full=s.size==limit;render()},()=>{$("who").textContent="مش مسموح: راجع القواعد والـ UID"})}
+function render(){const box=$("list"),low=box.scrollHeight-box.scrollTop-box.clientHeight<120,out=[];let day="";
+ if(full){const b=el("button","","رسايل أقدم");b.id="more";b.onclick=()=>{limit+=60;listen()};out.push(b)}
+ for(const m of items){if(hidden.has(m.id))continue;
+  const date=new Date(m.t),dd=date.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"});if(dd!=day){day=dd;out.push(el("div","day",dd))}
+  const d=el("div","m"+(m.from==me?" me":""));d.id="m_"+m.id;
+  if(m.r){const q=el("div","q"),gone=hidden.has(m.r.id)||(!items.some(x=>x.id==m.r.id)&&!full);q.append(el("b","",nameOf(m.r.f)),el("span","",gone?"رسالة محذوفة":m.r.t));q.lastChild.dir="auto";q.onclick=()=>jump(m.r.id);d.append(q)}
+  let t;
+  if(m.k=="img"){t=el("img","pic");t.src=m.d;t.draggable=false;t.onload=()=>{if(low)box.scrollTop=box.scrollHeight};t.onclick=()=>{if(Date.now()-openedAt<600)return;$("view").firstChild.src=m.d;$("view").hidden=false}}
+  else if(m.k=="aud"){t=players.get(m.id);if(!t){t=el("audio");t.controls=true;t.src=m.d;players.set(m.id,t)}d.append(el("div","","🎤 رسالة صوتية"))}
+  else{t=el("div","txt",m.text);t.dir="auto"}const meta=el("div","meta");meta.append(el("span","",date.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"})));
+  if(m.from==me){const k=el("span","tick");k.dataset.t=m.t;meta.append(k)}
+  d.append(t,meta);gestures(d,m);out.push(d)}
+ box.replaceChildren(...out);ticks();if(low)box.scrollTop=box.scrollHeight}
+// صحين زرق = الطرف التاني فتح البرنامج بعد الرسالة
+function ticks(){document.querySelectorAll(".tick").forEach(k=>{const r=other&&other.seen>=+k.dataset.t;k.textContent=r?"✓✓":"✓";k.classList.toggle("read",!!r)})}
+function jump(id){const e=$("m_"+id);if(!e)return;e.scrollIntoView({block:"center",behavior:"smooth"});e.classList.add("flash");setTimeout(()=>e.classList.remove("flash"),900)}
+// ضغطة طويلة = القايمة، سحب لأي ناحية = رد
+function gestures(d,m){let x,y,dx=0,timer;
+ const end=()=>{clearTimeout(timer);d.style.transform="";x=null};
+ d.onpointerdown=e=>{if(e.target.tagName=="AUDIO")return;x=e.clientX;y=e.clientY;dx=0;timer=setTimeout(()=>{end();menu(m)},450)};
+ d.onpointermove=e=>{if(x==null)return;dx=e.clientX-x;if(Math.abs(dx)>10||Math.abs(e.clientY-y)>10)clearTimeout(timer);if(Math.abs(dx)>10)d.style.transform="translateX("+Math.max(-80,Math.min(80,dx))+"px)"};
+ d.onpointerup=()=>{const go=x!=null&&Math.abs(dx)>55;end();if(go)setReply(m)};
+ d.onpointercancel=end;d.oncontextmenu=e=>{e.preventDefault();end();menu(m)}}
+let openedAt=0;
+function menu(m){picked=m;openedAt=Date.now();$("sheet").querySelector('[data-a="all"]').hidden=m.from!=me;$("sheet").querySelector('[data-a="copy"]').hidden=!!m.k;$("sheet").hidden=false}
+$("sheet").onclick=e=>{if(Date.now()-openedAt<350)return;const a=e.target.dataset.a,m=picked;$("sheet").hidden=true;
+ if(a=="reply")setReply(m);
+ if(a=="copy")navigator.clipboard.writeText(m.text);
+ if(a=="mine"){hidden.add(m.id);localStorage.hiddenMsgs=JSON.stringify([...hidden]);render()}
+ if(a=="all"&&confirm("تمسح الرسالة عند الكل؟"))m.ref.delete().catch(()=>alert("الرسالة ما اتمسحتش"))};
+function setReply(m){replyTo=m?{id:m.id,f:m.from,t:label(m).slice(0,80)}:null;$("reply").hidden=!m;if(m){$("rname").textContent=nameOf(m.from);$("rtext").textContent=replyTo.t;$("text").focus()}}
+$("rx").onclick=()=>setReply(null);
+async function post(body,extra){if(!KEY)return false;const r=replyTo;setReply(null);
+ const data=r||extra?"\u0001"+JSON.stringify({v:body,r,...extra}):body;
+ setTimeout(()=>$("list").scrollTop=$("list").scrollHeight,100);
+ try{await db.collection("messages").add({from:me,t:Date.now(),text:await enc(data)});return true}catch(e){alert("الرسالة ما اتبعتتش");return false}}
+const mode=()=>$("send").classList.toggle("voice",!$("text").value.trim());
+async function send(){const i=$("text"),v=i.value.trim();if(!v)return record();i.value="";mode();if(!await post(v)){i.value=v;mode()}}
+$("send").onpointerdown=e=>e.preventDefault();$("send").onclick=send;$("text").oninput=mode;$("text").onkeydown=e=>{if(e.key=="Enter"&&$("text").value.trim())send()};
+// إيموجي
+for(const c of "😀 😂 🤣 😊 😍 🥰 😘 😗 😉 😎 🤩 🥳 😇 🙂 🙃 😋 😜 🤪 🤗 🤭 🤔 😏 🙄 😴 🥺 😢 😭 😤 😠 😡 😳 😱 🫣 😬 🤒 🤧 ❤️ 🧡 💛 💚 💙 💜 🤍 💔 💕 💞 💖 💘 🌹 🌷 🌸 💐 🎉 🎂 🎁 ✨ 🔥 ⭐ 🌙 ☀️ 👍 👎 👌 🙏 👏 🤝 💪 🫶 👀 💋 ☕".split(" ")){
+ const b=el("button","",c);b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{const i=$("text");i.setRangeText(c,i.selectionStart,i.selectionEnd,"end");mode()};$("emojis").append(b)}
+$("emo").onclick=()=>{$("emojis").hidden=!$("emojis").hidden;$("text").blur()};$("text").onfocus=()=>$("emojis").hidden=true;
+// صور: بتتصغر وتتشفر وتتخزن في Firestore
+$("clip").onclick=()=>$("file").click();
+$("file").onchange=async()=>{const f=$("file").files[0];$("file").value="";if(!f)return;
+ try{const img=await createImageBitmap(f);let size=1280,q=.75,url;
+  do{const k=Math.min(1,size/Math.max(img.width,img.height)),c=el("canvas");c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);url=c.toDataURL("image/jpeg",q);size*=.8;q=Math.max(.5,q-.05)}while(url.length>450000);
+  await post("",{k:"img",d:url})}catch(e){alert("الصورة ما اتفتحتش")}};
+$("view").onclick=()=>$("view").hidden=true;
+// ريكورد (أقصى حاجة دقيقتين)
+let rec,chunks,tick,secs,starting=false;
+const recUI=on=>{$("rec").hidden=!on;$("bar").hidden=on;if(on)$("emojis").hidden=true};
+const clock=()=>$("rectime").textContent="🔴 "+Math.floor(secs/60)+":"+String(secs%60).padStart(2,"0");
+async function record(){if(starting||rec)return;starting=true;
+ try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(stream,{audioBitsPerSecond:24000});chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.start();
+  secs=0;clock();recUI(true);tick=setInterval(()=>{if(rec.state!="recording")return;secs++;clock();if(secs>=120)rec.pause()},1000)}
+ catch(e){alert("اسمح للبرنامج يستخدم المايك")}starting=false}
+function finish(keep){const r=rec;if(!r)return;rec=null;clearInterval(tick);recUI(false);
+ r.onstop=()=>{r.stream.getTracks().forEach(t=>t.stop());if(!keep)return;const f=new FileReader;
+  f.onload=()=>{if(f.result.length>650000)alert("التسجيل طويل، سجّل أقصر");else post("",{k:"aud",d:f.result})};f.readAsDataURL(new Blob(chunks,{type:r.mimeType}))};r.stop()}
+$("recx").onclick=()=>finish(false);$("recsend").onclick=()=>finish(true);
 function beat(){if(me&&!document.hidden)db.collection("users").doc(me).set({seen:Date.now()})}
-function status(){$("who").textContent=!other?"⏳ الطرف التاني لسه ما دخلش":Date.now()-other.seen<70000?"🟢 أونلاين":"آخر ظهور: "+new Date(other.seen).toLocaleString("ar-EG")}
+function status(){ticks();$("who").textContent=!other?"⏳ الطرف التاني لسه ما دخلش":Date.now()-other.seen<70000?"🟢 أونلاين":"آخر ظهور: "+new Date(other.seen).toLocaleString("ar-EG")}
 setInterval(beat,30000);setInterval(()=>me&&status(),5000);document.addEventListener("visibilitychange",beat);
 $("days").textContent="❤️ "+Math.floor((Date.now()-new Date(2025,8,11))/864e5)+" يوم مع بعض";
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
