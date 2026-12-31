@@ -30,6 +30,7 @@ header{margin:6px 10px 0;border-radius:26px}#love{margin:6px 10px 0;border-radiu
 #counter div,#send,#recsend,#tabs button.on{background:linear-gradient(160deg,color-mix(in srgb,var(--a) 85%,white),var(--a2))}
 .ib{width:46px;border-radius:50%}.q b,#love p,#page h2{color:var(--hi)}
 .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.themes button{height:120px;padding:6px;border-radius:22px;display:flex;align-items:flex-end;justify-content:center;font-size:13px;text-shadow:0 1px 4px #000;border:2px solid #ffffff40}.themes button.on{border-color:#fff;box-shadow:0 0 0 3px var(--a)}
+.moods{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}.moods button:last-child:nth-child(odd){grid-column:1/-1}.moods button.on{background:linear-gradient(160deg,color-mix(in srgb,var(--a) 85%,white),var(--a2));border:2px solid #fff}
 </style></head><body data-tab="chat">
 <header><img id="ava" src="icon-192.png" alt=""><div><b>وردتي 🌹</b><div id="who"></div></div></header>
 <section id="love"><div id="counter"><div><b id="cm"></b><span>شهر</span></div><div><b id="cd"></b><span>يوم</span></div><div><b id="ch"></b><span>ساعة</span></div></div><p>كل لحظة بتتعاش جمبك بالنسبالي خيال ❤️</p></section>
@@ -91,7 +92,7 @@ function player(m){const box=el("div","vp"),btn=el("button","","▶"),wave=el("d
  box.audio=a;return box}
 function render(){const box=$("list"),low=box.scrollHeight-box.scrollTop-box.clientHeight<120,out=[];let day="";
  if(full){const b=el("button","","رسايل أقدم");b.id="more";b.onclick=()=>{limit+=60;listen()};out.push(b)}
- syncBg();
+ syncBg();syncMood();
  for(const m of items){if(m.k=="bg"||m.k=="theme"||hidden.has(m.id))continue;
   const date=new Date(m.t),dd=date.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"});if(dd!=day){day=dd;out.push(el("div","day",dd))}
   const d=el("div","m"+(m.from==me?" me":""));d.id="m_"+m.id;
@@ -168,12 +169,24 @@ function setTheme(id){const t=THEMES[id]||THEMES.rose,st=document.documentElemen
 try{setTheme(localStorage.theme)}catch(e){}
 async function shareTheme(id){setTheme(id);saveBg("");page();
  try{await db.collection("messages").add({from:me,t:Date.now(),text:await enc("\u0001"+JSON.stringify({v:"",k:"theme",d:id}))})}catch(e){alert("الثيم ما وصلش للطرف التاني")}}
+// مزاجي: بيتبعت رسالة مشفرة في الشات، وآخر مزاج لكل واحد بيتحفظ على الموبايل
+const MOODS={happy:"😊 مبسوط",sad:"😢 حزين",bored:"😒 ملان",talk:"💬 عايز أتكلم",need:"🫂 محتاجك",miss:"🥺 وحشتني",laugh:"😂 جاية معايا بضحك"};
+let moods={};try{moods=JSON.parse(localStorage.moods||"{}")}catch(e){}
+function syncMood(){let changed=false;
+  for(const m of items){const who=m.from==me?"mine":"theirs";if(m.k=="mood"&&MOODS[m.d]&&m.t>(moods[who]?.t||0)){moods[who]={d:m.d,t:m.t};changed=true}}
+  if(!changed)return;try{localStorage.moods=JSON.stringify(moods)}catch(e){}if(tab=="love")page()}
+async function shareMood(id){setReply(null);await post("مزاجي دلوقتي: "+MOODS[id],{k:"mood",d:id})}
+function moodUI(){const card=el("div","card"),other=moods.theirs,grid=el("div","moods");
+  card.append(el("span","","مزاج الطرف التاني"),el("b","",other?MOODS[other.d]:"لسه مقالش"));
+  if(other)card.append(el("span","",new Date(other.t).toLocaleString("ar-EG",{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"})));
+  for(const[id,name]of Object.entries(MOODS)){const b=el("button",moods.mine?.d==id?"opt on":"opt",name);b.onclick=()=>shareMood(id);grid.append(b)}
+  return[el("h2","","مزاجي دلوقتي"),card,grid]}
 // صفحات شريط التنقل
 let tab="chat";
 function page(){const box=$("page");if(tab=="chat")return;const out=[];
  if(tab=="love"){const now=new Date,today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),days=d=>Math.round((d-today)/864e5),card=(title,n,unit)=>{const c=el("div","card");c.append(el("span","",title),el("b","",n),el("span","",unit));return c};
   let month=new Date(now.getFullYear(),now.getMonth(),11);if(month<today)month.setMonth(month.getMonth()+1);let year=new Date(now.getFullYear(),8,11);if(year<today)year.setFullYear(year.getFullYear()+1);
-  out.push(el("h2","","حكايتنا ❤️"),card("بقالنا مع بعض",Math.round((today-new Date(2025,8,11))/864e5),"يوم"),card("فاضل على يوم 11 الجاي",days(month),"يوم"),card("فاضل على عيدنا السنوي",days(year),"يوم"))}
+  out.push(...moodUI(),el("h2","","حكايتنا ❤️"),card("بقالنا مع بعض",Math.round((today-new Date(2025,8,11))/864e5),"يوم"),card("فاضل على يوم 11 الجاي",days(month),"يوم"),card("فاضل على عيدنا السنوي",days(year),"يوم"))}
  if(tab=="photos"){const grid=el("div","grid");for(const m of [...items].reverse())if(m.k=="img"&&!hidden.has(m.id)){const i=el("img");i.src=m.d;i.onclick=()=>{$("view").firstChild.src=m.d;$("view").hidden=false};grid.append(i)}
   out.push(el("h2","","صورنا 📸"),grid.children.length?grid:el("p","","لسه مفيش صور"));if(full){const b=el("button","","صور أقدم");b.onclick=()=>{limit+=60;listen()};out.push(b)}}
  if(tab=="theme"){const grid=el("div","themes");
